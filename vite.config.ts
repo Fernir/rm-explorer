@@ -4,6 +4,9 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
+  // На GitHub Pages приложение живёт в подпапке /<repo>/, поэтому в проде
+  // нужен соответствующий base. Локально (dev/preview) — обычный корень.
+  base: process.env.NODE_ENV === 'production' ? '/rm-explorer/' : '/',
   plugins: [vue()],
   server: {
     // Не следим за генерируемыми папками — иначе dev-сервер постоянно
