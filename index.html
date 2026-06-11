@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+   <head>
+      <meta charset="UTF-8" />
+      <script>
+         // Стартуем загрузку первой страницы до парсинга JS-бандла
+         window.__RM_CACHE__ = null;
+         window.__RM_INITIAL__ = fetch('https://rickandmortyapi.com/api/character?page=1')
+            .then(function (r) {
+               return r.ok ? r.json() : null;
+            })
+            .then(function (data) {
+               window.__RM_CACHE__ = data;
+               return data;
+            })
+            .catch(function () {
+               return null;
+            });
+      </script>
+      <script>
+         // Применяем сохранённую тему до отрисовки, чтобы не было мигания
+         (function () {
+            try {
+               var t = localStorage.getItem('rm-explorer:theme');
+               document.documentElement.setAttribute('data-theme', t === 'dark' || t === 'light' ? t : 'light');
+            } catch (e) {
+               document.documentElement.setAttribute('data-theme', 'light');
+            }
+         })();
+      </script>
+      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="theme-color" content="#16161a" />
+      <!-- Ранний коннект к источнику API и картинок -->
+      <link rel="preconnect" href="https://rickandmortyapi.com" crossorigin />
+      <link rel="dns-prefetch" href="https://rickandmortyapi.com" />
+      <!-- Первый экран главной детерминирован (персонажи 1..) — предзагружаем
+           верхние аватары параллельно с API, чтобы ускорить LCP -->
+      <link
+         rel="preload"
+         as="image"
+         href="https://rickandmortyapi.com/api/character/avatar/1.jpeg"
+         fetchpriority="high"
+      />
+      <title>Rick & Morty Explorer</title>
+      <meta name="description" content="Эксплорер для просмотра персонажей вселенной Rick & Morty" />
+   </head>
+   <body>
+      <div id="app"></div>
+      <script type="module" src="/src/main.ts"></script>
+   </body>
+</html>
